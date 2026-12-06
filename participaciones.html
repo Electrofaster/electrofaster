@@ -87,28 +87,73 @@ nav{position:relative}
 
 .evento-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
-  gap:16px;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  justify-content:center;
+  gap:18px;
 }
+
+
+
 .evento-logo{
-  display: flex;
-  flex-direction: column;
-  grid-row:span 2;
-  background:#fff;
+  grid-column:1 / -1;
+  grid-row:auto;
+
+  display:grid;
+  grid-template-columns:130px minmax(0, 1fr);
+  grid-template-rows:auto auto;
+  column-gap:24px;
+
+  align-items:center;
+
+  background:linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff 78%,
+    rgba(255,255,255,.75) 90%,
+    rgba(255,255,255,0) 100%
+  );
+
   border-radius:var(--radius);
-  padding:14px;
-  align-items: center;      /* centra horizontalmente */
-  justify-content: center;
-  text-align:center;
+  padding:18px 24px;
+  min-height:140px;
+  box-sizing:border-box;
+  text-align:left;
   color:#000;
-  gap: 8px;                 /* separación uniforme entre elementos */
-  box-sizing: border-box;
 }
-.evento-logo img{margin-bottom:10px;
-object-fit: contain;      /* el logo no se recorta */
-  display: block;}
-.evento-logo h3{margin:4px 0 2px}
-.evento-logo p{margin:0;color:#444;font-weight:600}
+
+.evento-logo img{
+  grid-column:1;
+  grid-row:1 / 3;
+
+  width:130px;
+  height:110px;
+  object-fit:contain;
+  display:block;
+  margin:0;
+}
+
+.evento-logo h3{
+  grid-column:2;
+  grid-row:1;
+  align-self:end;
+
+  margin:0 0 4px;
+  font-size:1.15rem;
+  line-height:1.25;
+}
+
+.evento-logo p{
+  grid-column:2;
+  grid-row:2;
+  align-self:start;
+
+  margin:0;
+  color:#444;
+  font-weight:600;
+  font-size:.95rem;
+}
+
+
 
 /* CARD PREMIO */
 .evento-card{
@@ -116,8 +161,21 @@ object-fit: contain;      /* el logo no se recorta */
   border-radius:var(--radius);
   padding:12px;
   text-align:center;
+
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:6px;
 }
-.evento-card h4{margin:0;font-size:.95rem}
+.evento-card h4{
+  margin:0;
+  font-size:.95rem;
+  min-height:38px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 .evento-card span{
   display:block;
   margin-bottom:6px;
@@ -130,6 +188,7 @@ object-fit: contain;      /* el logo no se recorta */
   height:170px;
   object-fit:cover;
   border-radius:10px;
+  margin-top:auto;
 }
 
 /* SEPARATOR */
@@ -164,18 +223,56 @@ footer{
 }
 
 /* RESPONSIVE */
+/* TABLETS */
 @media(max-width:900px){
   .evento-grid{
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    justify-content:center;
   }
+
   .evento-logo{
-    grid-column:1/-1;
-    grid-row:auto;
+    grid-column:1 / -1;
   }
 }
+
+/* CELULARES */
 @media(max-width:520px){
-  .evento-grid{grid-template-columns:1fr}
+  .evento-grid{
+    grid-template-columns:1fr;
+    justify-content:center;
+    gap:14px;
+  }
+
+  .evento-logo{
+    grid-template-columns:85px minmax(0, 1fr);
+    column-gap:14px;
+    min-height:115px;
+    padding:14px;
+
+    background:linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ffffff 85%,
+      rgba(255,255,255,.88) 100%
+    );
+  }
+
+  .evento-logo img{
+    width:85px;
+    height:85px;
+  }
+
+  .evento-logo h3{
+    font-size:1rem;
+    overflow-wrap:break-word;
+  }
+
+  .evento-logo p{
+    font-size:.85rem;
+  }
+
   .menu-btn{display:block}
+
   .nav-links{
     display:none;
     flex-direction:column;
@@ -186,6 +283,7 @@ footer{
     padding:10px;
     border-radius:10px;
   }
+
   .nav-links.show{display:flex}
 }
 </style>
@@ -776,6 +874,96 @@ footer{
     
   </div>
 </section>
+
+<div class="separator"></div>
+
+<section class="evento">
+  <div class="evento-grid">
+
+    <div class="evento-logo">
+      <img src="BlackScorpions.png" alt="">
+      <h3>I Torneo de Robótica Black Scorpions</h3>
+      <p>Noviembre 2026</p>
+    </div>
+
+    <div class="evento-card">
+      <h4>Seguidor de Línea Sensores</h4>
+      <span>1er lugar</span>
+      <img src="BS1.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Mini Sumo RC</h4>
+      <span>2do lugar</span>
+      <img src="BS2.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Robot Laberinto</h4>
+      <span>2do lugar</span>
+      <img src="BS3.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Batalla de Robots 3D 1 lb</h4>
+      <span>2do lugar</span>
+      <img src="BS4.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Batalla de Robots 3D 1 lb. Jr.</h4>
+      <span>3er lugar</span>
+      <img src="BS5.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Carrera RC</h4>
+      <span>3er lugar</span>
+      <img src="BS6.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Carrera RC Coach</h4>
+      <span>3er lugar</span>
+      <img src="BS7.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Carrera de insectos</h4>
+      <span>Participación</span>
+      <img src="BS8.png">
+    </div>
+
+    
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<section class="evento">
+  <div class="evento-grid">
+
+    <div class="evento-logo">
+      <img src="RobotiOpen2026.png" alt="">
+      <h3>Roboti Academy</h3>
+      <p>Noviembre 2026</p>
+    </div>
+
+    <div class="evento-card">
+      <h4>Carrera de insectos</h4>
+      <span>1er lugar</span>
+      <img src="Roboti1.png">
+    </div>
+
+    <div class="evento-card">
+      <h4>Robot Laberinto</h4>
+      <span>1er lugar</span>
+      <img src="roboti2.png">
+    </div>
+  
+  </div>
+</section>
+
 
 <div class="separator"></div>
 
